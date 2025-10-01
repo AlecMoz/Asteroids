@@ -1,5 +1,5 @@
-import pygame
 import sys
+import pygame
 from constants import *
 from player import Player
 from asteroid import Asteroid
@@ -39,9 +39,10 @@ def main():
             if player.collision_check(asteroid):
                 print("Game over!")
                 sys.exit()
+
             for shot in shots:
                 if shot.collision_check(asteroid):
-                    asteroid.kill()
+                    asteroid.split()
                     shot.kill()
 
         screen.fill("black")
